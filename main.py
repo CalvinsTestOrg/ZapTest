@@ -1,4 +1,4 @@
-import pickle
+import json
 import os
 import sqlite3
 from flask import Flask, request, render_template_string
@@ -32,9 +32,9 @@ def upload():
 
 @app.route('/deserialize', methods=['POST'])
 def deserialize():
-    # Vulnerable: Insecure deserialization
+    # Safely deserialize JSON input
     data = request.data
-    obj = pickle.loads(data)
+    obj = json.loads(data.decode('utf-8'))
     return f"Deserialized: {obj}"
 
 @app.route('/template')
