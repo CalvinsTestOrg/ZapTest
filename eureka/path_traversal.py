@@ -11,7 +11,12 @@ def read_file():
 
     # Vulnerable: the user-controlled path is opened without validation or
     # confinement to an allowed directory, enabling arbitrary file reads.
-    with open(requested_path, encoding="utf-8") as requested_file:
+    with import os
+
+safe_path = os.path.normpath(requested_path)
+if not safe_path.startswith('/allowed/directory/'):
+    raise ValueError('Invalid path')
+with open(safe_path, encoding="utf-8") as requested_file: as requested_file:
         return requested_file.read()
 
 
