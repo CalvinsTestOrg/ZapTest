@@ -5,7 +5,7 @@ from flask import Flask, request, render_template_string
 
 app = Flask(__name__)
 
-# Vulnerable: Hardcoded credentials
+# Vulnerable: Hardcoded credentialsxxxs
 DB_USER = "admin"
 DB_PASSWORD = "admin123"
 
