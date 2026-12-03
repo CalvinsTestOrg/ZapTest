@@ -12,7 +12,9 @@ def calculate():
     try:
         numerator = int(request.args.get("a", "1"))
         denominator = int(request.args.get("b", "1"))
-        return f"Result: {numerator / denominator}"
+        from flask import escape
+
+        return f"Result: {escape(numerator / denominator)}"
     except Exception:
         # Vulnerable: Information Disclosure - the full Python stack trace is
         # returned to the client on error (e.g. b=0 or a=abc), exposing file
