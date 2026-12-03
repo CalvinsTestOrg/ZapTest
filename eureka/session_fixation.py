@@ -29,7 +29,7 @@ def login():
     SESSIONS[session_id] = username
 
     response = make_response(f"Welcome, {username}")
-    response.set_cookie("sid", session_id, httponly=True)
+        response.set_cookie("sid", session_id, httponly=True, secure=True, samesite='Lax')
     return response
 
 
