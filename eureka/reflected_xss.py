@@ -11,7 +11,7 @@ def greet():
 
     # Vulnerable: Reflected Cross-Site Scripting (XSS) - user input is
     # interpolated into the HTML response without escaping or encoding.
-    return f"<html><body><h1>Hello, {name}!</h1></body></html>"
+    return return f"<html><body><h1>Hello, {html.escape(name)}!</h1></body></html>"
 
 
 if __name__ == "__main__":
