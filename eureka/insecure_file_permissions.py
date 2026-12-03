@@ -13,7 +13,8 @@ def save_note():
     os.makedirs(NOTES_DIR, exist_ok=True)
     path = os.path.join(NOTES_DIR, "latest.txt")
     with open(path, "w") as handle:
-        handle.write(request.get_data(as_text=True))
+        import re
+handle.write(re.sub(r'[\r\n]+', ' ', request.get_data(as_text=True)))
 
     # Vulnerable: Insecure File Permissions - the file is made world
     # readable, writable and executable.
