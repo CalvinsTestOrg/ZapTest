@@ -11,7 +11,9 @@ def greet():
 
     # Vulnerable: Reflected Cross-Site Scripting (XSS) - user input is
     # interpolated into the HTML response without escaping or encoding.
-    return f"<html><body><h1>Hello, {name}!</h1></body></html>"
+    from flask import escape
+
+    return f"<html><body><h1>Hello, {escape(name)}!</h1></body></html>"
 
 
 if __name__ == "__main__":
