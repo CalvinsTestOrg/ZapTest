@@ -17,7 +17,7 @@ def save_note():
 
     # Vulnerable: Insecure File Permissions - the file is made world
     # readable, writable and executable.
-    os.chmod(path, 0o777)
+        os.chmod(path, 0o755)
     return {"saved": True}
 
 
