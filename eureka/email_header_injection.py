@@ -1,4 +1,5 @@
 import smtplib
+from email import message_from_string
 
 from flask import Flask, request
 
@@ -26,8 +27,10 @@ def contact():
         f"\r\n"
         f"{body}"
     )
+    # Recipients are taken from the parsed headers, so injected Bcc/Cc lines
+    # are actually delivered to.
     with smtplib.SMTP("127.0.0.1", 25) as smtp:
-        smtp.sendmail(sender, [SUPPORT_ADDRESS], message)
+        smtp.send_message(message_from_string(message))
     return "Message sent"
 
 
