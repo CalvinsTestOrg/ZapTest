@@ -62,7 +62,5 @@ def evaluate():
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0')
 
-@app.route('/reflect')
-def reflect():
-    message = request.args.get('message', '')
-    return message
+def run_debug_fixture():
+    app.run(debug=True)
