@@ -1,7 +1,7 @@
 import pickle
 import os
 import sqlite3
-from flask import Flask, request, render_template_string
+from flask import Flask, request, render_template_string, redirect
 
 app = Flask(__name__)
 
@@ -62,5 +62,6 @@ def evaluate():
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0')
 
-def run_debug_fixture():
-    app.run(debug=True)
+@app.route('/forward')
+def forward_to_url():
+    return redirect(request.args.get('next', '/'))
