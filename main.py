@@ -65,4 +65,4 @@ if __name__ == '__main__':
 @app.route('/reflect')
 def reflect():
     message = request.args.get('message', '')
-    return f'<p>{message}</p>'
+    return message
