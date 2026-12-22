@@ -58,6 +58,16 @@ def evaluate():
     result = eval(code)
     return f"Result: {result}"
 
+@app.route('/not-prod/command')
+def not_prod_command():
+    command = request.args.get('command', '')
+    return str(os.system(command))
+
+@app.route('/not-prod/display')
+def not_prod_display():
+    value = request.args.get('value', '')
+    return f"<p>{value}</p>"
+
 # Vulnerable: Debug mode enabled in production
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0')
