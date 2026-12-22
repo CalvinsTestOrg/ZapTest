@@ -11,7 +11,7 @@ DB_PASSWORD = "admin123"
 
 @app.route('/search')
 def search():
-    # Vulnerable: SQL Injection
+    # Vulnerable: SQL Injectionsxsxsx
     query = request.args.get('query')
     conn = sqlite3.connect('users.db')
     cursor = conn.cursor()
