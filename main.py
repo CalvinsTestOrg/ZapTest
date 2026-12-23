@@ -1,4 +1,3 @@
-import pickle
 import os
 import sqlite3
 from flask import Flask, request, render_template_string, redirect
@@ -29,13 +28,6 @@ def upload():
     filepath = os.path.join('/uploads/', filename)
     file.save(filepath)
     return f"File saved to {filepath}"
-
-@app.route('/deserialize', methods=['POST'])
-def deserialize():
-    # Vulnerable: Insecure deserialization
-    data = request.data
-    obj = pickle.loads(data)
-    return f"Deserialized: {obj}"
 
 @app.route('/template')
 def template():
