@@ -133,13 +133,6 @@ def execute():
 
 
 
-@app.route('/eval')
-def evaluate():
-    # Vulnerable: Code Injection via eval
-    code = request.args.get('code')
-    result = eval(code)
-    return f"Result: {result}"
-
 # Vulnerable: Debug mode enabled in production
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0')
